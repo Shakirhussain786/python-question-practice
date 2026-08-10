@@ -1,18 +1,21 @@
-names = ["ali","hassan","ali","ali","amjad","ali","ali","ali","ali","ali","ali"]
+#write a function to compress a string like this (aaabcccddeeee  ==> a3b1c3d2e4)
 
-most_reapeted = {
-    "name" : 0
-}
-most_name = ""
+text = "aaabcccdddd"
 
-for i in (len(names)):
-    if i in names:
-        most_reapeted["name"] += 1
-        most_name = most_reapeted["name"]
+def compress(text):
+    result = ""
+    count = 0
 
-    else:
-        
+    for i in range(len(text) - 1):
+        if text[i] == text[i + 1]:
+            count += 1
+        else:
+            result = result + text[i] + str(count) 
+            count = 1
+    result = result + text[-1] + str(count)
+    return result
 
-print(most_reapeted["name"])
+print("answer:",compress(text))
 
-
+                            #question 4 solved
+                            #CodeWithShakir
