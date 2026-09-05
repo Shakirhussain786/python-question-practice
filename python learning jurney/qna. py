@@ -1,0 +1,61 @@
+#ask questions and predict results
+score = 0
+question = 0
+correct = 0
+wrong = 0
+
+value = 2
+while value <= 2:
+    print("Question and Answer")
+    print("1.which is the most easiest programing language? ")
+    print("1.C++\t2.python\n3.java\t4.C#")
+    try:
+        option = int(input ("choose any option:")) 
+        t1 = 2
+        value += 1
+        if option >4:
+            print("Invalid choice !")
+            continue
+        elif option <1:
+            print("invalid choice !:")    
+            continue
+        elif option == t1:
+            print("correct:",option)  
+            correct += 1
+            score += 1
+            question += 1
+        else:
+            print("wrong answer!")    
+            wrong += 1
+            question += 1
+        
+        print("2.which language is ued for app development?")
+        print("1.C++\t2.python\n3.java\t4.C#")
+        option = int(input ("choose any option:")) 
+        t2 = 3
+        value += 1
+        if option >4:
+            print("Invalid choice !")
+            continue
+        elif option <1:
+            print("invalid choice !:")    
+            continue
+        elif option == t2:
+            print("correct:",option)  
+            correct += 1
+            score += 1
+            question += 1
+        else:
+            print("wrong answer!")    
+            wrong += 1
+            question += 1
+        
+    except ValueError:
+        print("type error, retry!")    
+        continue
+ 
+print("----Your results----")    
+print("Totall question = ",question) 
+print("correct answer = ",correct) 
+print("wrong answer = ",wrong)  
+print("your score = ",score)        

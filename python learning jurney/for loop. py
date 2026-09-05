@@ -1,0 +1,7 @@
+#for loop
+for i in range(10,101):
+    print(i)
+"""
+for i in range(start, stop,step)
+      print(i)
+"""    

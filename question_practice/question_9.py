@@ -25,4 +25,5 @@ for mark in marks:
 
 print(second_largest)
 print(marks).lower()
+       #code with shakir
 

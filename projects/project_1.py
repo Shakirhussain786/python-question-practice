@@ -1,5 +1,5 @@
 
-expenses = {}
+expenses = []
 
 def load():
     try:
@@ -17,7 +17,7 @@ def load():
                 expenses.append(expense)
 
     except FileNotFoundError:
-        pass
+        print("csv file not found...!")
 
 
 def save():

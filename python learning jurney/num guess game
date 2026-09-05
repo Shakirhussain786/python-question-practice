@@ -1,0 +1,25 @@
+#Number Guess Game
+import random
+
+guess =random.randint(1,10)
+turn = 0
+Game_Over = True
+print("Number Guess Game")
+print("Guess a num b/w 1 to 10")
+while Game_Over:
+    if turn % 2 == 0:
+        human =int(input("enter a num:")) 
+        if human == guess:
+            print("Correct you win:",human)
+            Game_Over = False
+        else:
+            turn += 1   
+    else:
+        print("Now ai turn")
+        ai = random.randint(1,10)
+        print(ai)
+        if ai == guess:
+            print("Correct","AI Win:",ai)
+            Game_Over = False
+        else:
+            turn += 1    

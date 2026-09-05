@@ -1,0 +1,10 @@
+#spelling correcter
+words = input("enter words you:").lower()
+if len(words) == 3 and words[0] == "y":
+    r = words.replace(words,"you",1)
+    print("correct spelling is:",r)
+elif len(words) == 3 and words[0] == "a":
+    r = words.replace(words,"and",1)
+    print("correct spelling is:",r)
+else:
+    print("not found")    
