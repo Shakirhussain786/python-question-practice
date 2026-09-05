@@ -199,10 +199,8 @@ def f(a , b=2 ,*args , **kwargs):
 
 #f(1,x=9) # output: 1 2 () {'x':9} # i guess write 
 
-
 # question 5
 def my_sum(*args,sep=" + "):
-
     saperate = ""
     total = 0
     for arg in args:
