@@ -1,5 +1,6 @@
 # simple open cv practice project
 import cv2
+import time
 
 class shap_project:
 
@@ -159,6 +160,7 @@ class shap_project:
             print("1.Rectangle shape creation")
             print("2.Circle shape creation")
             print("3.Simple line shape creation")
+            print("4.record video")
 
             option = int(input("Choose any option:"))
             try:
@@ -168,12 +170,57 @@ class shap_project:
                     self.circle_shape()
                 elif option == 3:
                     self.simple_line()
+                elif option == 4:
+                    self.video_rec()
                 else:
                     print("invalid choice...!")
             except Exception as e:
                 print("invalid type error...!")
+
+    def video_rec(self):
+
+        file = input("enter name for save video:").lower()
+        file_name = file + ".avi"
+
+        if ".avi" in file:
+            main_name = file
+        else:
+            main_name = file_name
+
+        for_fps = int(input("Enter fps value:"))
+
+        camera = cv2.VideoCapture(0)
+        frame_width = int(camera.get(cv2.CAP_PROP_FRAME_WIDTH))
+        frame_height = int(camera.get(cv2.CAP_PROP_FRAME_HEIGHT))
+
+        print("\n Note: press (q) for stop recoding...")
+        print("video will start in next 5 sec...")
+        time.sleep(5)
+
+        codec = cv2.VideoWriter_fourcc(*"XVID")
+        recorder = cv2.VideoWriter(main_name,codec,for_fps,(frame_width,frame_height))
+
+        #title = input("enter a title name for recoding:").lower()
+
+        while True:
+
+            success , image = camera.read()
+
+            if not success:
+                break
+            recorder.write(image)
+            cv2.imshow("live recording",image)
+
+            if cv2.waitKey(1) & 0xFF == ord('q'):
+                break
+
+        camera.release()
+        recorder.release()
+        cv2.destroyAllWindows()
+        print("video savid....")
+
                 
-main_image = input("Enter image path:").lower()
+main_image = input("\nEnter image path:").lower()
 
 if main_image:
     print("image loaded...")

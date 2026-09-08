@@ -21,7 +21,6 @@ while True:
 capture.release()
 cv2.destroyAllWindows()
 
-'''
 
 #santax cv2.VideWriter(filname , codec , fps ,frame_size)
 #codec : mean kis format mai ham save karingy apne fames ko
@@ -34,7 +33,7 @@ frame_width = int(camera.get(cv2.CAP_PROP_FRAME_WIDTH))
 frame_height = int(camera.get(cv2.CAP_PROP_FRAME_HEIGHT))
 
 codec = cv2.VideoWriter_fourcc(*"XVID")
-recoder = cv2.VideoWriter("my_video.avi",codec ,20 , (frame_width,frame_height))
+recoder = cv2.VideoWriter("my_video.avi",codec ,20, (frame_width,frame_height))
 
 while True:
     success,image = camera.read()
@@ -51,4 +50,32 @@ while True:
 camera.release()
 recoder.release()
 cv2.destroyAllWindows()
+
+
+
+camera = cv2.VideoCapture(0)
+
+frame_width = int(camera.get(cv2.CAP_PROP_FRAME_WIDTH))
+frame_height = int(camera.get(cv2.CAP_PROP_FRAME_HEIGHT))
+
+codec = cv2.VideoWriter_fourcc(*"XVID")
+recorder = cv2.VideoWriter("my_video.avi",codec,90,(frame_width,frame_height))
+
+while True:
+    success , image = camera.read()
+
+    if not success:
+        break
+    recorder.write(image)
+    cv2.imshow("live recording",image)
+
+    if cv2.waitKey(1) & 0xFF == ord('q'):
+        break
+
+camera.release()
+recorder.release()
+cv2.destroyAllWindows()
+
+'''
+
 
