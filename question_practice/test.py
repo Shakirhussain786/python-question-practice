@@ -1,14 +1,27 @@
-mylist = [3,4]
+#spped testing list vs array
+import time 
 
-sort_list = [1]
-for i in range(len(mylist) - 1):
-    for n in mylist:
-        for num in sort_list:
-            if n > num: 
-                index = sort_list[n]
-                sort_list.append(sort_list[index - 1])
-                print("Added")
-            else:
-                sort_list.append(n)
+a = [ i for i in range(10000000)]
 
-print(sort_list)
+b = []
+
+start = time.time()
+for i in range(len(a)):
+    b.append(i)
+
+close = time.time()
+
+print("total time:",close - start)
+
+import numpy as np 
+
+a2 = np.array ([ i for i in range(10000000)])
+
+b2 = np.array ([])
+
+start_1 = time.time()
+for i in range(len(a2)):
+    pass
+
+close_1 = time.time()
+print("total time of array:",close_1 - start_1)
