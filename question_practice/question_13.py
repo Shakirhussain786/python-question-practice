@@ -1,18 +1,18 @@
-# sorting algoritham 
+# bubble sorting algoritham 
 
 
-mylist = [1,3,4,2,5,6,7,9,8]
+numbers = [1,3,4,2,5,6,7,9,8] 
 
-sort_list = [1]
+n = len(numbers) # length of element in list = 8
 
-for i in range(len(mylist) - 1):
-    for n1 in mylist:
-        for n2 in sort_list:
-            if n1 < n2 :
-                index = sort_list[0]
-                sort_list.append(sort_list[index - 1])
-            elif n1 > n2 :
-                index = sort_list[0]
-                sort_list.append(n1) 
+for i in range(n - 1):
+    ok = True
+    for j in range(n - 1 - i):
+        if numbers[i] > numbers[j+1]:
+            numbers[i],numbers[j+1] = numbers[j+1],numbers[i]
+            ok = False
+    if ok:
+        break
 
-print(sort_list)
+print(numbers)
+
