@@ -22,8 +22,8 @@ def bubble_sort(mylist): #nums = [2,4,3,1]
     for i in range(n - 1):
         count = 0
         for j in range( n - 1):
-            if mylist[i] > mylist[ j + 1]:
-                mylist[i] , mylist[ j+ 1] = mylist[ j + 1] , mylist[i]
+            if mylist[j] > mylist[ j + 1]:
+                mylist[j] , mylist[ j+ 1] = mylist[ j + 1] , mylist[j]
                 count += 1
             else:
                 count += 1
