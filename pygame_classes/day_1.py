@@ -36,7 +36,7 @@ while game_over == False:
             if event.key == pygame.K_RIGHT or event.key == pygame.K_LEFT \
             or event.key == pygame.K_UP or event.key == pygame.K_DOWN:
                 x_change = 0
-                y_change = 0
+                y_change = 0 
 
 
     game_display.fill(black)
